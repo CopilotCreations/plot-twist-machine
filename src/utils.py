@@ -103,57 +103,53 @@ EVENT_DESCRIPTIONS = {
 
 
 def generate_random_name() -> str:
-    """
-    Generate a random full name for a character.
-    
+    """Generate a random full name for a character.
+
     Returns:
-        A randomly generated full name.
+        str: A randomly generated full name combining a first and last name.
     """
     return f"{random.choice(FIRST_NAMES)} {random.choice(LAST_NAMES)}"
 
 
 def generate_random_role() -> str:
-    """
-    Generate a random role for a character.
-    
+    """Generate a random role for a character.
+
     Returns:
-        A randomly selected role.
+        str: A randomly selected role from the predefined ROLES list.
     """
     return random.choice(ROLES)
 
 
 def generate_random_traits(count: int = 3) -> List[str]:
-    """
-    Generate random traits for a character.
-    
+    """Generate random traits for a character.
+
     Args:
-        count: Number of traits to generate.
-        
+        count: Number of traits to generate. Defaults to 3.
+
     Returns:
-        List of randomly selected traits.
+        List[str]: List of randomly selected unique traits.
     """
     return random.sample(TRAITS, min(count, len(TRAITS)))
 
 
 def generate_random_location() -> str:
-    """
-    Generate a random location for an event.
-    
+    """Generate a random location for an event.
+
     Returns:
-        A randomly selected location.
+        str: A randomly selected location from the predefined LOCATIONS list.
     """
     return random.choice(LOCATIONS)
 
 
 def generate_random_character(timeline_index: int = 0) -> Character:
-    """
-    Generate a complete random character.
-    
+    """Generate a complete random character.
+
     Args:
-        timeline_index: The timeline index when character is introduced.
-        
+        timeline_index: The timeline index when character is introduced. Defaults to 0.
+
     Returns:
-        A randomly generated Character instance.
+        Character: A randomly generated Character instance with random name,
+            role, traits, motivation, and allegiance.
     """
     return Character(
         name=generate_random_name(),
@@ -166,15 +162,14 @@ def generate_random_character(timeline_index: int = 0) -> Character:
 
 
 def generate_event_description(event_type: EventType, topic: str) -> str:
-    """
-    Generate a description for an event based on its type and topic.
-    
+    """Generate a description for an event based on its type and topic.
+
     Args:
-        event_type: The type of event.
+        event_type: The type of event (e.g., REVELATION, BETRAYAL).
         topic: The topic or subject of the conspiracy.
-        
+
     Returns:
-        A generated event description.
+        str: A generated event description combining a template with the topic.
     """
     templates = EVENT_DESCRIPTIONS.get(event_type, EVENT_DESCRIPTIONS[EventType.REVELATION])
     template = random.choice(templates)
@@ -186,16 +181,15 @@ def save_conspiracy(
     characters: CharacterRegistry,
     filepath: str
 ) -> bool:
-    """
-    Save a conspiracy to a JSON file.
-    
+    """Save a conspiracy to a JSON file.
+
     Args:
         graph: The conspiracy graph to save.
         characters: The character registry to save.
         filepath: Path to save the file.
-        
+
     Returns:
-        True if saved successfully, False otherwise.
+        bool: True if saved successfully, False otherwise.
     """
     try:
         data = {
@@ -217,14 +211,14 @@ def save_conspiracy(
 
 
 def load_conspiracy(filepath: str) -> Optional[Dict[str, Any]]:
-    """
-    Load a conspiracy from a JSON file.
-    
+    """Load a conspiracy from a JSON file.
+
     Args:
         filepath: Path to the saved file.
-        
+
     Returns:
-        Dictionary containing the conspiracy graph and characters, or None if failed.
+        Optional[Dict[str, Any]]: Dictionary containing the conspiracy graph,
+            characters, saved_at timestamp, and version. Returns None if loading fails.
     """
     try:
         with open(filepath, 'r', encoding='utf-8') as f:
@@ -246,14 +240,13 @@ def load_conspiracy(filepath: str) -> Optional[Dict[str, Any]]:
 
 
 def list_saved_conspiracies(directory: str = "saves") -> List[str]:
-    """
-    List all saved conspiracy files in a directory.
-    
+    """List all saved conspiracy files in a directory.
+
     Args:
-        directory: Directory to search for saved files.
-        
+        directory: Directory to search for saved files. Defaults to "saves".
+
     Returns:
-        List of file paths.
+        List[str]: List of file paths to JSON conspiracy files.
     """
     try:
         path = Path(directory)
@@ -272,11 +265,10 @@ class HistoryTracker:
     """
 
     def __init__(self, max_history: int = 100):
-        """
-        Initialize the history tracker.
-        
+        """Initialize the history tracker.
+
         Args:
-            max_history: Maximum number of history entries to keep.
+            max_history: Maximum number of history entries to keep. Defaults to 100.
         """
         self._history: List[Dict[str, Any]] = []
         self._redo_stack: List[Dict[str, Any]] = []
@@ -288,13 +280,12 @@ class HistoryTracker:
         data: Dict[str, Any],
         description: str = ""
     ) -> None:
-        """
-        Record an action in history.
-        
+        """Record an action in history.
+
         Args:
             action: Type of action (e.g., "add_character", "add_node").
             data: Data associated with the action.
-            description: Human-readable description of the action.
+            description: Human-readable description of the action. Defaults to "".
         """
         entry = {
             "action": action,
@@ -312,50 +303,45 @@ class HistoryTracker:
             self._history = self._history[-self._max_history:]
 
     def get_last(self) -> Optional[Dict[str, Any]]:
-        """
-        Get the last recorded action.
-        
+        """Get the last recorded action.
+
         Returns:
-            The last action entry, or None if history is empty.
+            Optional[Dict[str, Any]]: The last action entry, or None if history is empty.
         """
         return self._history[-1] if self._history else None
 
     def get_history(self, count: int = 10) -> List[Dict[str, Any]]:
-        """
-        Get recent history entries.
-        
+        """Get recent history entries.
+
         Args:
-            count: Number of entries to return.
-            
+            count: Number of entries to return. Defaults to 10.
+
         Returns:
-            List of recent history entries.
+            List[Dict[str, Any]]: List of recent history entries.
         """
         return self._history[-count:]
 
     def can_undo(self) -> bool:
-        """
-        Check if undo is possible.
-        
+        """Check if undo is possible.
+
         Returns:
-            True if there's history to undo.
+            bool: True if there's history to undo, False otherwise.
         """
         return len(self._history) > 0
 
     def can_redo(self) -> bool:
-        """
-        Check if redo is possible.
-        
+        """Check if redo is possible.
+
         Returns:
-            True if there's entries in redo stack.
+            bool: True if there are entries in redo stack, False otherwise.
         """
         return len(self._redo_stack) > 0
 
     def pop_for_undo(self) -> Optional[Dict[str, Any]]:
-        """
-        Pop the last action for undo operation.
-        
+        """Pop the last action for undo operation.
+
         Returns:
-            The action to undo, or None if empty.
+            Optional[Dict[str, Any]]: The action to undo, or None if history is empty.
         """
         if self._history:
             entry = self._history.pop()
@@ -364,11 +350,10 @@ class HistoryTracker:
         return None
 
     def pop_for_redo(self) -> Optional[Dict[str, Any]]:
-        """
-        Pop from redo stack for redo operation.
-        
+        """Pop from redo stack for redo operation.
+
         Returns:
-            The action to redo, or None if empty.
+            Optional[Dict[str, Any]]: The action to redo, or None if redo stack is empty.
         """
         if self._redo_stack:
             entry = self._redo_stack.pop()
@@ -377,16 +362,15 @@ class HistoryTracker:
         return None
 
     def clear(self) -> None:
-        """Clear all history."""
+        """Clear all history and redo stack."""
         self._history.clear()
         self._redo_stack.clear()
 
     def count(self) -> int:
-        """
-        Get the number of history entries.
-        
+        """Get the number of history entries.
+
         Returns:
-            Number of entries in history.
+            int: Number of entries in history.
         """
         return len(self._history)
 
@@ -421,16 +405,15 @@ class ASCIIVisualizer:
 
     @staticmethod
     def create_box(title: str, content: List[str], width: int = 40) -> str:
-        """
-        Create a box with title and content.
-        
+        """Create a box with title and content.
+
         Args:
             title: Title to display in the box header.
             content: List of content lines.
-            width: Width of the box.
-            
+            width: Width of the box. Defaults to 40.
+
         Returns:
-            ASCII box as a string.
+            str: ASCII box as a string with borders and formatted content.
         """
         v = ASCIIVisualizer
         
@@ -463,15 +446,14 @@ class ASCIIVisualizer:
 
     @staticmethod
     def visualize_timeline(timeline: Timeline, max_nodes: int = 10) -> str:
-        """
-        Create an ASCII visualization of a timeline.
-        
+        """Create an ASCII visualization of a timeline.
+
         Args:
             timeline: The timeline to visualize.
-            max_nodes: Maximum number of nodes to show.
-            
+            max_nodes: Maximum number of nodes to show. Defaults to 10.
+
         Returns:
-            ASCII timeline visualization.
+            str: ASCII timeline visualization with events and connections.
         """
         v = ASCIIVisualizer
         
@@ -520,15 +502,14 @@ class ASCIIVisualizer:
         characters: List[Character],
         max_chars: int = 6
     ) -> str:
-        """
-        Create an ASCII visualization of characters.
-        
+        """Create an ASCII visualization of characters.
+
         Args:
             characters: List of characters to visualize.
-            max_chars: Maximum number of characters to show.
-            
+            max_chars: Maximum number of characters to show. Defaults to 6.
+
         Returns:
-            ASCII character map.
+            str: ASCII character map showing dossiers for each character.
         """
         v = ASCIIVisualizer
         
@@ -566,15 +547,15 @@ class ASCIIVisualizer:
         graph: ConspiracyGraph,
         characters: CharacterRegistry
     ) -> str:
-        """
-        Create a comprehensive ASCII map of the entire conspiracy.
-        
+        """Create a comprehensive ASCII map of the entire conspiracy.
+
         Args:
-            graph: The conspiracy graph.
-            characters: The character registry.
-            
+            graph: The conspiracy graph containing timelines and events.
+            characters: The character registry with all characters.
+
         Returns:
-            ASCII conspiracy map.
+            str: ASCII conspiracy map including statistics, timeline,
+                characters, and connections.
         """
         v = ASCIIVisualizer
         
@@ -639,15 +620,14 @@ class ASCIIVisualizer:
         characters: List[Character],
         max_relations: int = 10
     ) -> str:
-        """
-        Create an ASCII visualization of character relationships.
-        
+        """Create an ASCII visualization of character relationships.
+
         Args:
-            characters: List of characters.
-            max_relations: Maximum relationships to show.
-            
+            characters: List of characters to include in the visualization.
+            max_relations: Maximum relationships to show. Defaults to 10.
+
         Returns:
-            ASCII relationship web.
+            str: ASCII relationship web showing connections between characters.
         """
         v = ASCIIVisualizer
         

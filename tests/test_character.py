@@ -15,7 +15,11 @@ class TestAllegiance:
     """Tests for the Allegiance enum."""
 
     def test_allegiance_values(self):
-        """Test that all allegiance values are defined."""
+        """Test that all allegiance values are defined.
+
+        Verifies that each Allegiance enum member has the expected
+        string value assignment.
+        """
         assert Allegiance.GOVERNMENT.value == "government"
         assert Allegiance.SHADOW_ORGANIZATION.value == "shadow_organization"
         assert Allegiance.INDEPENDENT.value == "independent"
@@ -24,7 +28,11 @@ class TestAllegiance:
         assert Allegiance.DOUBLE_AGENT.value == "double_agent"
 
     def test_allegiance_from_string(self):
-        """Test creating allegiance from string value."""
+        """Test creating allegiance from string value.
+
+        Verifies that Allegiance enum members can be instantiated
+        from their corresponding string values.
+        """
         assert Allegiance("government") == Allegiance.GOVERNMENT
         assert Allegiance("unknown") == Allegiance.UNKNOWN
 
@@ -33,7 +41,11 @@ class TestMotivation:
     """Tests for the Motivation enum."""
 
     def test_motivation_values(self):
-        """Test that all motivation values are defined."""
+        """Test that all motivation values are defined.
+
+        Verifies that each Motivation enum member has the expected
+        string value assignment.
+        """
         assert Motivation.POWER.value == "power"
         assert Motivation.WEALTH.value == "wealth"
         assert Motivation.REVENGE.value == "revenge"
@@ -48,7 +60,12 @@ class TestCharacter:
     """Tests for the Character class."""
 
     def test_character_creation_minimal(self):
-        """Test creating a character with minimal arguments."""
+        """Test creating a character with minimal arguments.
+
+        Verifies that a Character can be created with only required
+        arguments (name and role), and that default values are
+        correctly assigned for optional attributes.
+        """
         char = Character(name="John Doe", role="investigator")
         
         assert char.name == "John Doe"
@@ -60,7 +77,11 @@ class TestCharacter:
         assert char.id is not None
 
     def test_character_creation_full(self):
-        """Test creating a character with all arguments."""
+        """Test creating a character with all arguments.
+
+        Verifies that a Character can be created with all available
+        parameters and that each attribute is correctly stored.
+        """
         char = Character(
             name="Jane Smith",
             role="mastermind",
@@ -84,7 +105,11 @@ class TestCharacter:
         assert char.introduction_timeline == 5
 
     def test_add_trait(self):
-        """Test adding a trait to a character."""
+        """Test adding a trait to a character.
+
+        Verifies that traits can be added to a character and that
+        duplicate traits are not added multiple times.
+        """
         char = Character(name="Test", role="test")
         char.add_trait("mysterious")
         
@@ -95,7 +120,11 @@ class TestCharacter:
         assert char.traits.count("mysterious") == 1
 
     def test_remove_trait(self):
-        """Test removing a trait from a character."""
+        """Test removing a trait from a character.
+
+        Verifies that traits can be removed from a character and
+        that removing a non-existent trait returns False.
+        """
         char = Character(name="Test", role="test", traits=["cunning", "clever"])
         
         result = char.remove_trait("cunning")
@@ -107,7 +136,11 @@ class TestCharacter:
         assert result is False
 
     def test_add_relationship(self):
-        """Test adding relationships between characters."""
+        """Test adding relationships between characters.
+
+        Verifies that relationships can be added between characters
+        using their IDs and that existing relationships can be updated.
+        """
         char1 = Character(name="Agent A", role="spy")
         char2 = Character(name="Agent B", role="handler")
         
@@ -121,7 +154,11 @@ class TestCharacter:
         assert char1.relationships[char2.id] == "former handler"
 
     def test_add_secret(self):
-        """Test adding secrets to a character."""
+        """Test adding secrets to a character.
+
+        Verifies that secrets can be added to a character and that
+        duplicate secrets are not added multiple times.
+        """
         char = Character(name="Test", role="test")
         char.add_secret("true identity")
         
@@ -132,7 +169,11 @@ class TestCharacter:
         assert char.secrets.count("true identity") == 1
 
     def test_change_allegiance(self):
-        """Test changing a character's allegiance."""
+        """Test changing a character's allegiance.
+
+        Verifies that a character's allegiance can be changed from
+        its default value to a new Allegiance enum value.
+        """
         char = Character(name="Test", role="test")
         assert char.allegiance == Allegiance.UNKNOWN
         
@@ -140,7 +181,11 @@ class TestCharacter:
         assert char.allegiance == Allegiance.DOUBLE_AGENT
 
     def test_kill_and_revive(self):
-        """Test killing and reviving a character."""
+        """Test killing and reviving a character.
+
+        Verifies that a character's is_alive status can be toggled
+        using the kill() and revive() methods.
+        """
         char = Character(name="Test", role="test")
         assert char.is_alive is True
         
@@ -151,7 +196,12 @@ class TestCharacter:
         assert char.is_alive is True
 
     def test_to_dict(self):
-        """Test serializing character to dictionary."""
+        """Test serializing character to dictionary.
+
+        Verifies that a Character object can be converted to a
+        dictionary representation with all attributes properly
+        serialized, including enum values as strings.
+        """
         char = Character(
             name="Test",
             role="spy",
@@ -170,7 +220,12 @@ class TestCharacter:
         assert data["is_alive"] is True
 
     def test_from_dict(self):
-        """Test deserializing character from dictionary."""
+        """Test deserializing character from dictionary.
+
+        Verifies that a Character object can be created from a
+        dictionary representation with all attributes properly
+        restored, including string values converted back to enums.
+        """
         data = {
             "id": "abc123",
             "name": "Loaded Character",
@@ -197,7 +252,12 @@ class TestCharacter:
         assert char.introduction_timeline == 3
 
     def test_get_summary(self):
-        """Test getting character summary."""
+        """Test getting character summary.
+
+        Verifies that get_summary() returns a string containing
+        key character information including name, role, status,
+        allegiance, and motivation.
+        """
         char = Character(
             name="Agent X",
             role="spy",
@@ -215,7 +275,11 @@ class TestCharacter:
         assert "protection" in summary
 
     def test_str_repr(self):
-        """Test string representations."""
+        """Test string representations.
+
+        Verifies that __str__ and __repr__ methods return appropriate
+        string representations containing the character's name and role.
+        """
         char = Character(name="Test Agent", role="operative")
         
         assert str(char) == "Test Agent (operative)"
@@ -227,12 +291,20 @@ class TestCharacterRegistry:
     """Tests for the CharacterRegistry class."""
 
     def test_registry_creation(self):
-        """Test creating an empty registry."""
+        """Test creating an empty registry.
+
+        Verifies that a new CharacterRegistry is initialized with
+        zero characters.
+        """
         registry = CharacterRegistry()
         assert registry.count() == 0
 
     def test_add_character(self):
-        """Test adding characters to registry."""
+        """Test adding characters to registry.
+
+        Verifies that characters can be added to the registry and
+        retrieved by their ID.
+        """
         registry = CharacterRegistry()
         char = Character(name="Test", role="test")
         
@@ -242,14 +314,22 @@ class TestCharacterRegistry:
         assert registry.get_character(char.id) == char
 
     def test_get_character_not_found(self):
-        """Test getting a non-existent character."""
+        """Test getting a non-existent character.
+
+        Verifies that get_character() returns None when the
+        requested character ID does not exist in the registry.
+        """
         registry = CharacterRegistry()
         
         result = registry.get_character("nonexistent")
         assert result is None
 
     def test_find_by_name(self):
-        """Test finding character by name."""
+        """Test finding character by name.
+
+        Verifies that characters can be found by name (case-insensitive)
+        and that None is returned when no match is found.
+        """
         registry = CharacterRegistry()
         char = Character(name="John Smith", role="agent")
         registry.add_character(char)
@@ -266,7 +346,11 @@ class TestCharacterRegistry:
         assert found is None
 
     def test_get_all_characters(self):
-        """Test getting all characters."""
+        """Test getting all characters.
+
+        Verifies that get_all_characters() returns a list containing
+        all characters that have been added to the registry.
+        """
         registry = CharacterRegistry()
         char1 = Character(name="Agent A", role="spy")
         char2 = Character(name="Agent B", role="handler")
@@ -281,7 +365,11 @@ class TestCharacterRegistry:
         assert char2 in all_chars
 
     def test_get_living_characters(self):
-        """Test getting only living characters."""
+        """Test getting only living characters.
+
+        Verifies that get_living_characters() returns only characters
+        whose is_alive attribute is True.
+        """
         registry = CharacterRegistry()
         alive = Character(name="Alive", role="spy")
         dead = Character(name="Dead", role="target")
@@ -297,7 +385,11 @@ class TestCharacterRegistry:
         assert dead not in living
 
     def test_get_by_allegiance(self):
-        """Test filtering characters by allegiance."""
+        """Test filtering characters by allegiance.
+
+        Verifies that get_by_allegiance() returns only characters
+        with the specified Allegiance enum value.
+        """
         registry = CharacterRegistry()
         gov_agent = Character(name="Gov", role="agent", allegiance=Allegiance.GOVERNMENT)
         rebel = Character(name="Rebel", role="fighter", allegiance=Allegiance.REBEL)
@@ -311,7 +403,11 @@ class TestCharacterRegistry:
         assert gov_agent in gov_chars
 
     def test_remove_character(self):
-        """Test removing a character from registry."""
+        """Test removing a character from registry.
+
+        Verifies that characters can be removed by ID and that
+        removing a non-existent character returns False.
+        """
         registry = CharacterRegistry()
         char = Character(name="Test", role="test")
         registry.add_character(char)
@@ -326,7 +422,11 @@ class TestCharacterRegistry:
         assert result is False
 
     def test_clear(self):
-        """Test clearing the registry."""
+        """Test clearing the registry.
+
+        Verifies that clear() removes all characters from the
+        registry, resulting in a count of zero.
+        """
         registry = CharacterRegistry()
         registry.add_character(Character(name="A", role="a"))
         registry.add_character(Character(name="B", role="b"))
@@ -336,7 +436,12 @@ class TestCharacterRegistry:
         assert registry.count() == 0
 
     def test_to_list_from_list(self):
-        """Test serialization and deserialization."""
+        """Test serialization and deserialization.
+
+        Verifies that a registry can be serialized to a list of
+        dictionaries using to_list() and that a new registry can
+        be populated from that list using from_list().
+        """
         registry = CharacterRegistry()
         char1 = Character(name="Agent A", role="spy")
         char2 = Character(name="Agent B", role="handler")

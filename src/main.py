@@ -29,12 +29,20 @@ class Colors:
 
 
 def clear_screen():
-    """Clear the terminal screen."""
+    """Clear the terminal screen.
+    
+    Detects the operating system and uses the appropriate command
+    to clear the console output.
+    """
     os.system('cls' if os.name == 'nt' else 'clear')
 
 
 def print_header():
-    """Print the application header."""
+    """Print the application header.
+    
+    Displays the ASCII art banner for the Conspiracy Generator
+    application in cyan color.
+    """
     header = """
 ╔══════════════════════════════════════════════════════════════════════════════╗
 ║                                                                              ║
@@ -55,7 +63,11 @@ def print_header():
 
 
 def print_help():
-    """Print available commands."""
+    """Print available commands.
+    
+    Displays a formatted table of all available console commands
+    and their usage instructions.
+    """
     help_text = """
 ┌─────────────────────────────────────────────────────────────────┐
 │                      AVAILABLE COMMANDS                          │
@@ -85,29 +97,49 @@ def print_help():
 
 
 def print_narrative(text: str):
-    """Print narrative text with styling."""
+    """Print narrative text with styling.
+    
+    Args:
+        text: The narrative text to display.
+    """
     print(f"\n{Colors.YELLOW}{'─' * 60}{Colors.ENDC}")
     print(f"{Colors.BOLD}{text}{Colors.ENDC}")
     print(f"{Colors.YELLOW}{'─' * 60}{Colors.ENDC}\n")
 
 
 def print_info(text: str):
-    """Print informational message."""
+    """Print informational message.
+    
+    Args:
+        text: The informational message to display.
+    """
     print(f"{Colors.CYAN}ℹ {text}{Colors.ENDC}")
 
 
 def print_success(text: str):
-    """Print success message."""
+    """Print success message.
+    
+    Args:
+        text: The success message to display.
+    """
     print(f"{Colors.GREEN}✓ {text}{Colors.ENDC}")
 
 
 def print_error(text: str):
-    """Print error message."""
+    """Print error message.
+    
+    Args:
+        text: The error message to display.
+    """
     print(f"{Colors.RED}✗ {text}{Colors.ENDC}")
 
 
 def print_warning(text: str):
-    """Print warning message."""
+    """Print warning message.
+    
+    Args:
+        text: The warning message to display.
+    """
     print(f"{Colors.YELLOW}⚠ {text}{Colors.ENDC}")
 
 
@@ -126,7 +158,11 @@ class ConsoleApp:
         self.has_active_conspiracy = False
 
     def run(self):
-        """Run the main application loop."""
+        """Run the main application loop.
+        
+        Starts the interactive console session, displaying the header
+        and processing user commands until the user exits.
+        """
         clear_screen()
         print_header()
         print_info("Welcome to the Conspiracy Generator!")
@@ -203,7 +239,11 @@ class ConsoleApp:
         return True
 
     def cmd_new(self, args: str):
-        """Start a new conspiracy."""
+        """Start a new conspiracy.
+        
+        Args:
+            args: The topic for the new conspiracy.
+        """
         if not args:
             print_error("Please provide a topic. Example: new moon landing")
             return
@@ -218,7 +258,11 @@ class ConsoleApp:
         print_success("Conspiracy initialized. The truth awaits...")
 
     def cmd_expand(self, args: str):
-        """Expand the timeline."""
+        """Expand the timeline.
+        
+        Args:
+            args: Direction to expand ('past' or 'future'). Defaults to 'past'.
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -234,7 +278,11 @@ class ConsoleApp:
         print_success("Timeline expanded. New connections revealed...")
 
     def cmd_twist(self, args: str):
-        """Add a plot twist."""
+        """Add a plot twist.
+        
+        Args:
+            args: Unused argument (kept for command interface consistency).
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -246,7 +294,11 @@ class ConsoleApp:
         print_success("PLOT TWIST! Nothing is as it seems...")
 
     def cmd_character(self, args: str):
-        """Introduce a new character."""
+        """Introduce a new character.
+        
+        Args:
+            args: Optional name for the new character.
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -259,7 +311,11 @@ class ConsoleApp:
         print()
 
     def cmd_event(self, args: str):
-        """Add an event."""
+        """Add an event.
+        
+        Args:
+            args: Event type (e.g., 'revelation', 'betrayal'). Defaults to 'revelation'.
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -280,7 +336,11 @@ class ConsoleApp:
         print_success(f"Event added: {event.title}")
 
     def cmd_summary(self, args: str):
-        """Show conspiracy summary."""
+        """Show conspiracy summary.
+        
+        Args:
+            args: Unused argument (kept for command interface consistency).
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -288,7 +348,11 @@ class ConsoleApp:
         print(f"\n{Colors.CYAN}{summary}{Colors.ENDC}\n")
 
     def cmd_narrative(self, args: str):
-        """Show full narrative."""
+        """Show full narrative.
+        
+        Args:
+            args: Unused argument (kept for command interface consistency).
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -296,7 +360,11 @@ class ConsoleApp:
         print_narrative(narrative)
 
     def cmd_map(self, args: str):
-        """Show ASCII conspiracy map."""
+        """Show ASCII conspiracy map.
+        
+        Args:
+            args: Unused argument (kept for command interface consistency).
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -304,7 +372,11 @@ class ConsoleApp:
         print(f"\n{Colors.GREEN}{visualization}{Colors.ENDC}\n")
 
     def cmd_characters(self, args: str):
-        """List all characters."""
+        """List all characters.
+        
+        Args:
+            args: Unused argument (kept for command interface consistency).
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -318,7 +390,11 @@ class ConsoleApp:
         print(f"\n{Colors.CYAN}{visualization}{Colors.ENDC}\n")
 
     def cmd_timeline(self, args: str):
-        """Show the timeline."""
+        """Show the timeline.
+        
+        Args:
+            args: Unused argument (kept for command interface consistency).
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -331,7 +407,11 @@ class ConsoleApp:
         print(f"\n{Colors.GREEN}{visualization}{Colors.ENDC}\n")
 
     def cmd_save(self, args: str):
-        """Save the conspiracy."""
+        """Save the conspiracy.
+        
+        Args:
+            args: Filename to save to. Defaults to 'conspiracy.json'.
+        """
         if not self.require_active_conspiracy():
             return
         
@@ -347,7 +427,11 @@ class ConsoleApp:
             print_error("Failed to save conspiracy.")
 
     def cmd_load(self, args: str):
-        """Load a conspiracy."""
+        """Load a conspiracy.
+        
+        Args:
+            args: Filename to load from.
+        """
         if not args:
             print_error("Please provide a filename. Example: load conspiracy.json")
             return
@@ -366,7 +450,11 @@ class ConsoleApp:
             print_error(f"Failed to load conspiracy from {filepath}")
 
     def cmd_list(self, args: str):
-        """List saved conspiracies."""
+        """List saved conspiracies.
+        
+        Args:
+            args: Unused argument (kept for command interface consistency).
+        """
         files = list_saved_conspiracies()
         
         if not files:
@@ -379,7 +467,11 @@ class ConsoleApp:
         print()
 
     def cmd_quit(self, args: str):
-        """Exit the application."""
+        """Exit the application.
+        
+        Args:
+            args: Unused argument (kept for command interface consistency).
+        """
         print()
         print_info("The truth will wait for another day...")
         print("Goodbye!")
@@ -387,7 +479,11 @@ class ConsoleApp:
 
 
 def main():
-    """Main entry point for the console application."""
+    """Main entry point for the console application.
+    
+    Creates and runs the ConsoleApp instance to start the interactive
+    conspiracy generator session.
+    """
     app = ConsoleApp()
     app.run()
 
